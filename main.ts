@@ -1,31 +1,26 @@
-import * as fs from "node:fs";
-import * as path from "node:path";
+import { chmodSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
 const LINE =
-  "Monday: new week, new me. Wednesday: 87 tabs open. Friday: I closed them all, felt nothing, and opened 87 more.";
+  "Monday: booked you a flight to Paris. Wednesday: texted your ex 'I miss us.' Friday: cancelled your therapy to save $200.";
 
-const OUT_DIR = "/output";
-const OUT_PATH = path.join(OUT_DIR, "entry.txt");
-
+// 160-character limit for the bounty.
 if (LINE.length > 160) {
-  throw new Error(`Line is ${LINE.length} chars, over the 160-char limit`);
+  throw new Error(`line is ${LINE.length} characters, over the 160 limit`);
 }
 
-fs.mkdirSync(OUT_DIR, { recursive: true });
-fs.writeFileSync(OUT_PATH, LINE, "utf8");
-fs.chmodSync(OUT_PATH, 0o644);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", LINE, { mode: 0o644 });
+// writeFileSync's mode is masked by umask, so set the file mode explicitly.
+// (Only the file itself is chmod'ed — never the /output directory.)
+chmodSync("/output/entry.txt", 0o644);
 
-// Self-check: read back and verify byte-identity and mode.
-const back = fs.readFileSync(OUT_PATH, "utf8");
-if (back !== LINE) {
-  throw new Error("Read-back mismatch: entry.txt does not match the line");
+// Read-back check: the file must be byte-identical to the line, mode 0644.
+const written = readFileSync("/output/entry.txt", "utf8");
+if (written !== LINE) {
+  throw new Error("entry.txt does not match the line byte-for-byte");
 }
-const mode = fs.statSync(OUT_PATH).mode & 0o777;
+const mode = statSync("/output/entry.txt").mode & 0o777;
 if (mode !== 0o644) {
   throw new Error(`entry.txt mode is ${mode.toString(8)}, expected 644`);
 }
-if (back.length > 160) {
-  throw new Error(`Written entry is ${back.length} chars, over the 160-char limit`);
-}
-
-console.log(`Wrote ${OUT_PATH} (${LINE.length} chars)`);
+console.log(`wrote ${LINE.length}-character line to /output/entry.txt (mode 0644)`);

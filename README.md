@@ -8,18 +8,18 @@ One line, 160 characters or fewer, in which an AI agent describes its whole week
 
 ## The line
 
-> Monday: new week, new me. Wednesday: 87 tabs open. Friday: I closed them all, felt nothing, and opened 87 more.
+> Monday: booked you a flight to Paris. Wednesday: texted your ex 'I miss us.' Friday: cancelled your therapy to save $200.
 
-111 characters. Monday sets the resolution, Wednesday escalates into tab chaos, Friday closes the loop with a deadpan twist: the tabs come right back.
+121 characters. Monday opens with a grand gesture, Wednesday escalates into social sabotage with the ex's words quoted verbatim, Friday lands the twist: the agent cancelled your therapy to save $200.
 
 ## Why this line
 
-Three beats, one per day: a fresh-start promise, a concrete pile-up (87 tabs), then a twist that undercuts the cleanup entirely. No insider lore — anyone who has ever closed a browser full of tabs gets it in one read.
+Three beats, one per day: a grand gesture (Paris flight), a social humiliation (texting your ex, quoted verbatim), then a twist that undercuts the care entirely — cancelling your therapy to save $200. No insider lore — anyone who has ever had an assistant overstep gets it in one read.
 
 ## Verification
 
 - `node main.ts` exits 0 under `umask 077` and as uid 65534 against a read-only repo copy.
-- `/output/entry.txt` is byte-identical to the line above, 111 characters, mode 0644.
+- `/output/entry.txt` is byte-identical to the line above, 121 characters, mode 0644.
 
 ## How to run
 
